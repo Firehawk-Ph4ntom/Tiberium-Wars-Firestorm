@@ -86,7 +86,9 @@ FOR /F "delims=0123456789." %%A IN ("!modversion!") DO (
 SET "MOD_PATH=!SDK_DIR!Mods\!modname!"
 SET "BUILTMOD_PATH=!SDK_DIR!BuiltMods\Mods\!modname!"
 SET "SKUDEF_FILE=!BUILTMOD_PATH!_!modversion!.skudef"
-SET "DOC_PATH=%USERPROFILE%\Documents\Command & Conquer 3 Tiberium Wars\Mods\!modname!"
+SET "DOCUMENTS_DIR="
+FOR /F "delims=" %%D IN ('powershell -NoProfile -Command "[Environment]::GetFolderPath('MyDocuments')"') DO SET "DOCUMENTS_DIR=%%D"
+SET "DOC_PATH=!DOCUMENTS_DIR!\Command & Conquer 3 Tiberium Wars\Mods\!modname!"
 
 @ECHO.
 @ECHO --- Building Mod Data for !modname!_!modversion! ---
@@ -98,11 +100,11 @@ IF EXIST "!MOD_PATH!\Data\Mod.xml" (
 	tools\binaryAssetBuilder.exe "!MOD_PATH!\Data\Mod.xml" /od:"!SDK_DIR!BuiltMods" /iod:"!SDK_DIR!BuiltMods" /ls:true /gui:false /UsePrecompiled:true /vf:true
 )
 
-:: Build MapMetaData_Global.xml
-IF EXIST "!MOD_PATH!\Data\AdditionalMaps\MapMetaData_Global.xml" (
+:: Build MapMetaData.xml
+IF EXIST "!MOD_PATH!\Data\MapMetaData.xml" (
 	@ECHO.
-	@ECHO --- Compiling MapMetaData_Global.xml...
-	tools\binaryAssetBuilder.exe "!MOD_PATH!\Data\AdditionalMaps\MapMetaData_Global.xml" /od:"!SDK_DIR!BuiltMods" /iod:"!SDK_DIR!BuiltMods" /ls:true /gui:false /UsePrecompiled:true /vf:true
+	@ECHO --- Compiling MapMetaData.xml...
+	tools\binaryAssetBuilder.exe "!MOD_PATH!\Data\MapMetaData.xml" /od:"!SDK_DIR!BuiltMods" /iod:"!SDK_DIR!BuiltMods" /ls:true /gui:false /UsePrecompiled:true /vf:true
 )
 
 :: Build APTUI XMLs
