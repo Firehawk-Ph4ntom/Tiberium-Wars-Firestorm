@@ -5,6 +5,10 @@
 		<Include type="all" source="ART:Firestorm\Units\NODConfessor\FXCONFESSOR_FP.w3x"/>
 		<Include type="all" source="ART:Firestorm\Units\NODConfessor\GUGAR_NUCNFSR.w3x"/>
 		<Include type="all" source="ART:Firestorm\Units\NODConfessor\NUCNFSR_SKN.w3x"/>
+		<Include type="all" source="ART:Firestorm\Units\NODConfessor\NUCNFSR_SMVA.w3x"/>
+		<Include type="all" source="ART:Firestorm\Units\NODConfessor\NUCNFSR_THRA.w3x"/>
+		<Include type="all" source="ART:Firestorm\Units\NODConfessor\NUCNFSR_THRB.w3x"/>
+		<Include type="all" source="ART:Firestorm\Units\NODConfessor\NUCNFSR_THRC.w3x"/>
 		<!-- Base Object -->
 		<Include type="instance" source="DATA:Firestorm\Data\Data\Misc\BaseObjects\BaseInfantry.xml"/>
 	</Includes>
@@ -86,7 +90,10 @@
 					<Animation AnimationName="FXWEBBEDGUY" AnimationMode="LOOP"/>
 				</AnimationState>
 				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="SUPPRESSED MOVING" StateName="STATE_Suppressed" Flags="RANDOMSTART">
-					<Animation AnimationName="GURflMan_SMVA_FS" AnimationMode="LOOP"/>
+					<Animation AnimationName="NUCNFSR_SMVA_FS" AnimationMode="LOOP"/>
+				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="SUPPRESSED FIRING_OR_PREATTACK_B" FrameForPristineBonePositions="68" StateName="STATE_Cover">
+					<Animation AnimationName="NUCNFSR_THRB_FS" AnimationMode="ONCE" WeaponTimingOrdering="SECONDARY_WEAPON" UseWeaponTiming="true" />
 				</AnimationState>
 				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="SUPPRESSED FIRING_A">
 					<Animation AnimationName="GURflMan_SATA_FS" AnimationMode="LOOP"/>
@@ -100,6 +107,9 @@
 					<Animation AnimationName="GURflMan_SIFB_FS" AnimationMode="ONCE"/>
 					<Script> Prev = CurDrawablePrevAnimationState(); if Prev ~= "STATE_Suppressed" and Prev ~= "TRANS_toSuppressed" then CurDrawableSetTransitionAnimState("TRANS_toSuppressed") end; </Script>
 				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="COVER FIRING_OR_PREATTACK_B" FrameForPristineBonePositions="60" StateName="STATE_Cover">
+					<Animation AnimationName="NUCNFSR_THRC_FS" AnimationMode="ONCE" WeaponTimingOrdering="SECONDARY_WEAPON" UseWeaponTiming="true" />
+				</AnimationState>
 				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="COVER FIRING_A">
 					<Animation AnimationName="GURflMan_KAKA_FS" AnimationMode="LOOP"/>
 				</AnimationState>
@@ -112,6 +122,9 @@
 					<Animation AnimationName="GURflMan_KAFA_FS" AnimationMode="ONCE" AnimationBlendTime="5"/>
 					<Animation AnimationName="GURflMan_KAFB_FS" AnimationMode="ONCE" AnimationBlendTime="5"/>
 					<Animation AnimationName="GURflMan_KAFC_FS" AnimationMode="ONCE" AnimationBlendTime="5"/>
+				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="FIRING_OR_PREATTACK_B" FrameForPristineBonePositions="57">
+					<Animation AnimationName="NUCNFSR_THRA_FS" AnimationMode="ONCE" WeaponTimingOrdering="SECONDARY_WEAPON" UseWeaponTiming="true" />
 				</AnimationState>
 				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="MOVING USING_WEAPON_A" StateName="STATE_Run" Flags="RANDOMSTART">
 					<Animation AnimationName="GURflMan_ATRA_FS" AnimationMode="LOOP"/>
@@ -247,7 +260,7 @@
 			<WeaponSetUpdate id="ModuleTag_WeaponSetUpdate">
 				<WeaponSlotHardpoint ID="1" AllowInterleavedFiring="true" InterleavedStyle="INTERLEAVE_RANDOM" WeaponChoiceCriteria="PREFER_MOST_DAMAGE">
 					<Weapon Ordering="PRIMARY_WEAPON" Template="NODConfessorMinigun"/>
-					<Weapon Ordering="PRIMARY_WEAPON" Template="NODConfessorGrenade"/>
+					<Weapon Ordering="SECONDARY_WEAPON" Template="NODConfessorGrenade"/>
 				</WeaponSlotHardpoint>
 				<WeaponSlotHardpoint ID="2" AllowInterleavedFiring="true" InterleavedStyle="INTERLEAVE_RANDOM" WeaponChoiceCriteria="PREFER_MOST_DAMAGE">
 					<Weapon Ordering="PRIMARY_WEAPON" Template="NODMilitantForceFireDummyWeapon"/>
@@ -274,8 +287,10 @@
 		</Body>
 		<ClientBehaviors>
 			<AnimationSoundClientBehavior id="ModuleTag_ASCB">
-				<Sound Sound="NOD_ConfessorCabal_VoiceEffortGrenadeThrow" Animation="NU_BlkHnd_THRA_FS" Frame="50"/>
-				<Sound Sound="Bodyfall" Animation="NU_BlkHnd_LNDA_FS" Frame="5"/>
+				<Sound Sound="NOD_ConfessorCabal_VoiceEffortGrenadeThrow" Animation="NUCNFSR_THRA_FS" Frame="57"/>
+				<Sound Sound="NOD_ConfessorCabal_VoiceEffortGrenadeThrow" Animation="NUCNFSR_THRB_FS" Frame="68"/>
+				<Sound Sound="NOD_ConfessorCabal_VoiceEffortGrenadeThrow" Animation="NUCNFSR_THRC_FS" Frame="60"/>
+				<Sound Sound="Bodyfall" Animation="GURflMan_LNDA_FS" Frame="5"/>
 			</AnimationSoundClientBehavior>
 		</ClientBehaviors>
 		<Geometry IsSmall="true">
