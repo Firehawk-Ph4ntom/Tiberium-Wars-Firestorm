@@ -9,8 +9,13 @@
 		<Include type="all" source="ART:Firestorm\Units\NODCyborg\NUCYBORG_AIDA.w3x"/>
 		<Include type="all" source="ART:Firestorm\Units\NODCyborg\NUCYBORG_AIDB.w3x"/>
 		<Include type="all" source="ART:Firestorm\Units\NODCyborg\NUCYBORG_ATKA.w3x"/>
+		<Include type="all" source="ART:Firestorm\Units\NODCyborg\NUCYBORG_ATKA_SPIN.w3x"/>
+		<Include type="all" source="ART:Firestorm\Units\NODCyborg\NUCYBORG_ATRA_SPIN.w3x"/>
+		<Include type="all" source="ART:Firestorm\Units\NODCyborg\NUCYBORG_ATRB_SPIN.w3x"/>
+		<Include type="all" source="ART:Firestorm\Units\NODCyborg\GUGAR_NUCYBORG_SPIN.w3x"/>
 		<Include type="all" source="ART:Firestorm\Units\NODCyborg\NUCYBORG_ATKB.w3x"/>
 		<Include type="all" source="ART:Firestorm\Units\NODCyborg\NUCYBORG_ATRA.w3x"/>
+		<Include type="all" source="ART:Firestorm\Units\NODCyborg\NUCYBORG_ATRB.w3x"/>
 		<Include type="all" source="ART:Firestorm\Units\NODCyborg\NUCYBORG_BATB.w3x"/>
 		<Include type="all" source="ART:Firestorm\Units\NODCyborg\NUCYBORG_BIDA.w3x"/>
 		<Include type="all" source="ART:Firestorm\Units\NODCyborg\NUCYBORG_BIFB.w3x"/>
@@ -62,7 +67,10 @@
 				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="USER_10">
 					<Model Name="NUCYBORGUGCP_SKN"/>
 				</ModelConditionState>
-				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="INSIDE_GARRISON FIRING_A"/>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="INSIDE_GARRISON FIRING_A USER_10"/>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="INSIDE_GARRISON FIRING_A">
+					<Animation AnimationName="GUGAR_NUCYBORG_SPIN" AnimationMode="LOOP"/>
+				</AnimationState>
 				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="INSIDE_GARRISON ENGAGED"/>
 				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="INSIDE_GARRISON">
 					<Animation AnimationName="GUGAR_ZONE" AnimationMode="LOOP"/>
@@ -98,15 +106,27 @@
 				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="AFFECTED_BY_EMP">
 					<Animation AnimationName="NUCYBORG_AIDA" AnimationMode="MANUAL" AnimationBlendTime="15"/>
 				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="MOVING FIRING_A USER_10" StateName="STATE_Run" Flags="RANDOMSTART">
+					<Animation AnimationName="NUCYBORG_ATRA" AnimationMode="LOOP" Distance="35"/>
+					<Animation AnimationName="NUCYBORG_ATRB" AnimationMode="LOOP" Distance="35"/>
+				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="MOVING FIRING_A" StateName="STATE_Run" Flags="RANDOMSTART">
+					<Animation AnimationName="NUCYBORG_ATRA_SPIN" AnimationMode="LOOP" Distance="35"/>
+					<Animation AnimationName="NUCYBORG_ATRB_SPIN" AnimationMode="LOOP" Distance="35"/>
+				</AnimationState>
 				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="MOVING USING_WEAPON_A" StateName="STATE_Run" Flags="RANDOMSTART">
-					<Animation AnimationName="NUCYBORG_ATRA" AnimationMode="LOOP"/>
+					<Animation AnimationName="NUCYBORG_ATRA" AnimationMode="LOOP" Distance="35"/>
+					<Animation AnimationName="NUCYBORG_ATRB" AnimationMode="LOOP" Distance="35"/>
 				</AnimationState>
 				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="MOVING" StateName="STATE_Run" Flags="RANDOMSTART">
-					<Animation AnimationName="NUCYBORG_RUNA" AnimationMode="LOOP"/>
-					<Animation AnimationName="NUCYBORG_RUNB" AnimationMode="LOOP"/>
+					<Animation AnimationName="NUCYBORG_RUNA" AnimationMode="LOOP" Distance="35"/>
+					<Animation AnimationName="NUCYBORG_RUNB" AnimationMode="LOOP" Distance="35"/>
+				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="FIRING_A USER_10">
+					<Animation AnimationName="NUCYBORG_ATKA" AnimationMode="LOOP"/>
 				</AnimationState>
 				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="FIRING_A">
-					<Animation AnimationName="NUCYBORG_ATKA" AnimationMode="LOOP"/>
+					<Animation AnimationName="NUCYBORG_ATKA_SPIN" AnimationMode="LOOP"/>
 				</AnimationState>
 				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="ENGAGED" StateName="STATE_Selected">
 					<Animation AnimationName="NUCYBORG_ATKA" AnimationMode="MANUAL"/>
@@ -254,9 +274,9 @@
 		<ClientBehaviors>
 			<AnimationSoundClientBehavior id="ModuleTag_ASCB">
 				<Sound Sound="Bodyfall" Animation="NUCYBORG_LNDA" Frame="3"/>
-				<Sound Sound="Bodyfall" Animation="NUCYBORG_DIEA" Frame="26"/>
-				<Sound Sound="Bodyfall" Animation="NUCYBORG_DIEB" Frame="51"/>
-				<Sound Sound="Bodyfall" Animation="NUCYBORG_DIEC" Frame="17"/>
+				<Sound Sound="Bodyfall" Animation="NUCYBORG_DIEA" Frame="19"/>
+				<Sound Sound="Bodyfall" Animation="NUCYBORG_DIEB" Frame="30"/>
+				<Sound Sound="Bodyfall" Animation="NUCYBORG_DIEC" Frame="14"/>
 			</AnimationSoundClientBehavior>
 		</ClientBehaviors>
 		<Geometry IsSmall="true">

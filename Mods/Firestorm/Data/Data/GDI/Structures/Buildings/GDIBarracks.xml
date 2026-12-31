@@ -4,6 +4,8 @@
 		<Include type="all" source="ART:Firestorm\Structures\GDIBarracks\GBBarrackD_UGCA.xml"/>
 		<Include type="all" source="ART:Firestorm\Structures\GDIBarracks\GBBARRACKS_D2SN_CTR.W3X"/>
 		<Include type="all" source="ART:Firestorm\Structures\GDIBarracks\GBBARRACKS_IDLA.W3X"/>
+		<Include type="all" source="ART:Firestorm\Structures\GDIBarracks\GBBARRACKS_GUARD_SKN.w3x"/>
+		<Include type="all" source="ART:Firestorm\Structures\GDIBarracks\GBBARRACKS_GUARD_IDLA.w3x"/>
 		<Include type="all" source="ART:Firestorm\Structures\GDIBarracks\GBBARRACKS_SKN.W3X"/>
 		<Include type="all" source="ART:Firestorm\Structures\GDIBarracks\GBBARRACKSSRF_SKN.W3X"/>
 		<Include type="all" source="ART:Firestorm\Structures\GDIBarracks\GBBARRDOOR_A.W3X"/>
@@ -19,7 +21,7 @@
 		<ArmorSet Armor="GenericMediumBuildingArmor" DamageFX="FactionStructureDamageFX"/>
 		<SkirmishAIInformation BaseBuildingLocation="FRONT"/>
 		<Draws>
-			<ScriptedModelDraw id="ModuleTag_Draw" OkToChangeModelColor="true">
+			<ScriptedModelDraw id="ModuleTag_Draw" ExtraPublicBone="B_GUARD" OkToChangeModelColor="true">
 				<ModelConditionState ParseCondStateType="PARSE_DEFAULT">
 					<Model Name="GBBARRACKS_SKN_FS"/>
 					<Texture Original="GBWarFacBib" New="GBArmory"/>
@@ -44,7 +46,6 @@
 				</ModelConditionState>
 				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="DAMAGED USER_1">
 					<Model Name="GBBARRACKS_SKN_FS"/>
-					<Texture Original="CURiflemanA2" New="CURiflemanC"/>
 					<Texture Original="GBBib" New="GBBib_D"/>
 					<Texture Original="GBBarrack" New="GBBarrackD"/>
 					<Texture Original="GBWarFacBib" New="GBArmory"/>
@@ -59,7 +60,6 @@
 				</ModelConditionState>
 				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="USER_1">
 					<Model Name="GBBARRACKS_SKN_FS"/>
-					<Texture Original="CURiflemanA2" New="CURiflemanC"/>
 					<Texture Original="GBWarFacBib" New="GBArmory"/>
 					<Texture Original="HC_GBWarFacBib" New="HC_GBWarFacBib2"/>
 				</ModelConditionState>
@@ -88,6 +88,34 @@
 					<Animation AnimationName="GBBarracks_D3AN" AnimationMode="ONCE" AnimationBlendTime="0"/>
 					<ParticleSysBone BoneName="NONE" FXParticleSystemTemplate="Des_Medium" FollowBone="false"/>
 				</AnimationState>
+			</ScriptedModelDraw>
+			<ScriptedModelDraw id="ModuleTag_BarracksGuard" OkToChangeModelColor="true" AttachToBoneInAnotherModule="B_GUARD">
+				<ModelConditionState ParseCondStateType="PARSE_DEFAULT">
+					<Model Name="GBBARRACKS_GUARD_SKN_FS"/>
+					<Texture Original="CURiflemanA" New="CURiflemanA2"/>
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="STRUCTURE_UNPACKING">
+					<Model Name=""/>
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="RUBBLE">
+					<Model Name=""/>
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="REALLYDAMAGED">
+					<Model Name=""/>
+				</ModelConditionState>
+				<ModelConditionState ParseCondStateType="PARSE_NORMAL" ConditionsYes="USER_1">
+					<Model Name="GBBARRACKS_GUARD_SKN_FS"/>
+					<Texture Original="CURiflemanA" New="CURiflemanC"/>
+				</ModelConditionState>
+				<AnimationState ParseCondStateType="PARSE_DEFAULT">
+					<Animation AnimationName="GBBARRACKS_GUARD_IDLA_FS" AnimationMode="LOOP" AnimationBlendTime="0"/>
+				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="BUILD_PLACEMENT_CURSOR" Flags="START_FRAME_FIRST">
+					<Animation AnimationName="GBBARRACKS_GUARD_IDLA_FS" AnimationMode="MANUAL"/>
+				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="STRUCTURE_UNPACKING"/>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="RUBBLE"/>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="REALLYDAMAGED"/>
 			</ScriptedModelDraw>
 			<ScriptedModelDraw id="ModuleTag_Draw_Door" OkToChangeModelColor="true">
 				<ModelConditionState ParseCondStateType="PARSE_DEFAULT">
